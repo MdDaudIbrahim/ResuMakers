@@ -14,7 +14,10 @@ import templateCreative from '../assets/template_creative.png';
 import avatarDavid from '../assets/avatar_david.png';
 import avatarEmily from '../assets/avatar_emily.png';
 
+import { useNavigate } from 'react-router-dom';
+
 export function Landing() {
+    const navigate = useNavigate();
     const [heroAccent, setHeroAccent] = useState('blue');
 
     return (
@@ -69,7 +72,11 @@ export function Landing() {
                                 transition={{ delay: 0.3 }}
                                 className="flex flex-col sm:flex-row gap-4 mb-10"
                             >
-                                <Button size="lg" className={`text-lg px-8 py-6 rounded-2xl shadow-xl shadow-${heroAccent}-500/20 hover:shadow-${heroAccent}-500/30 transition-all hover:scale-[1.02] bg-${heroAccent}-600 hover:bg-${heroAccent}-700 border-none text-white`}>
+                                <Button
+                                    size="lg"
+                                    onClick={() => navigate('/editor')}
+                                    className={`text-lg px-8 py-6 rounded-2xl shadow-xl shadow-${heroAccent}-500/20 hover:shadow-${heroAccent}-500/30 transition-all hover:scale-[1.02] bg-${heroAccent}-600 hover:bg-${heroAccent}-700 border-none text-white`}
+                                >
                                     Build My Resume
                                     <ArrowRight size={20} />
                                 </Button>
@@ -305,7 +312,11 @@ export function Landing() {
                     <h2 className="text-5xl md:text-7xl font-serif font-bold text-white mb-8 tracking-tight">Ready to land your <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">dream job?</span></h2>
                     <p className="text-xl text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">Join over 5 million professionals who have built their careers with ResuMakers. Start today for free.</p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <Button size="lg" className="px-12 py-8 text-xl rounded-2xl bg-white text-slate-950 hover:bg-gray-100 shadow-2xl hover:scale-105 transition-transform font-bold">
+                        <Button
+                            size="lg"
+                            onClick={() => navigate('/editor')}
+                            className="px-12 py-8 text-xl rounded-2xl bg-white text-slate-950 hover:bg-gray-100 shadow-2xl hover:scale-105 transition-transform font-bold"
+                        >
                             Start Building for Free
                         </Button>
                     </div>

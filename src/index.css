@@ -15,3 +15,82 @@
     @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600;
   }
 }
+
+@media print {
+  @page {
+    margin: 0;
+    size: A4;
+  }
+
+  /* Ensure colors print and text is selectable */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    -webkit-user-select: text !important;
+    user-select: text !important;
+  }
+
+  /* Reset body */
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  /* Hide elements marked as no-print and nav */
+  .no-print,
+  nav {
+    display: none !important;
+  }
+
+  /* Reset root container */
+  #root {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Hide everything in root except the resume preview path */
+  #root>* {
+    display: none !important;
+  }
+
+  /* Show the main container path to resume */
+  #root>div {
+    display: block !important;
+  }
+
+  #root>div>main {
+    display: block !important;
+  }
+
+  /* Style the resume for print - match live preview exactly */
+  #resume-preview {
+    display: block !important;
+    position: relative !important;
+    width: 210mm !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 15mm !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: white !important;
+    overflow: visible !important;
+  }
+
+  /* Ensure all resume content is visible */
+  #resume-preview * {
+    visibility: visible !important;
+  }
+
+  /* Prevent breaks inside elements */
+  #resume-preview section,
+  #resume-preview li,
+  #resume-preview p {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
