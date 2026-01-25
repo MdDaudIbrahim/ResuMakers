@@ -4,8 +4,10 @@ import { FileText, Menu, X, Github, Twitter, Linkedin } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Footer } from '../components/Footer';
 import { Logo } from '../components/Logo';
+import { useNavigate } from 'react-router-dom';
 
 export function Layout({ children }) {
+    const navigate = useNavigate();
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -31,8 +33,8 @@ export function Layout({ children }) {
                         <a href="#templates" className="text-gray-600 hover:text-blue-600 font-medium transition-colors">Templates</a>
                         <a href="#pricing" className="text-gray-600 hover:text-blue-600 font-medium transition-colors">Pricing</a>
                         <div className="flex items-center gap-4">
-                            <span className="text-gray-900 font-medium cursor-pointer hover:text-blue-600">Login</span>
-                            <Button size="sm">Get Started</Button>
+                            <Button variant="ghost" size="sm" onClick={() => navigate('/login')}>Login</Button>
+                            <Button variant="primary" size="sm" onClick={() => navigate('/editor')}>Get Started</Button>
                         </div>
                     </div>
 
@@ -56,7 +58,8 @@ export function Layout({ children }) {
                                 <a href="#templates" className="text-lg font-medium text-gray-900" onClick={() => setMobileMenuOpen(false)}>Templates</a>
                                 <a href="#pricing" className="text-lg font-medium text-gray-900" onClick={() => setMobileMenuOpen(false)}>Pricing</a>
                                 <div className="h-px bg-gray-100" />
-                                <Button className="w-full justify-center">Create Resume Now</Button>
+                                <Button variant="ghost" className="w-full justify-center" onClick={() => navigate('/login')}>Login</Button>
+                                <Button className="w-full justify-center" onClick={() => navigate('/editor')}>Create Resume Now</Button>
                             </div>
                         </motion.div>
                     )}

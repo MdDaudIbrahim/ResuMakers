@@ -1,6 +1,12 @@
+import { Link } from 'react-router-dom';
+
 export function Logo({ className = "", light = false }) {
     return (
-        <div className={`flex items-center gap-2.5 ${className}`}>
+        <Link
+            to="/"
+            className={`flex items-center gap-2.5 ${className}`}
+            title="Return to Homepage"
+        >
             <div className="relative w-8 h-8">
                 <svg
                     viewBox="0 0 32 32"
@@ -11,11 +17,11 @@ export function Logo({ className = "", light = false }) {
                     {/* Document Shape */}
                     <path
                         d="M6 6C6 3.79086 7.79086 2 10 2H18L26 10V26C26 28.2091 24.2091 30 22 30H10C7.79086 30 6 28.2091 6 26V6Z"
-                        fill={light ? "white" : "#2563EB"}
+                        fill={light ? "white" : "#2563eb"}
                     />
                     <path
                         d="M26 10H18V2L26 10Z"
-                        fill={light ? "rgba(255,255,255,0.2)" : "#1D4ED8"}
+                        fill={light ? "rgba(255,255,255,0.2)" : "#1d4ed8"}
                     />
                     {/* R Shape / Spark */}
                     <path
@@ -41,6 +47,6 @@ export function Logo({ className = "", light = false }) {
             <span className={`text-xl font-serif font-bold tracking-tight ${light ? "text-white" : "text-gray-900"}`}>
                 ResuMakers
             </span>
-        </div>
+        </Link>
     );
 }

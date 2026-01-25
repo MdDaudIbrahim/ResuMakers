@@ -212,6 +212,34 @@ export function Landing() {
                 </div>
             </section>
 
+            {/* Pricing Section */}
+            <section id="pricing" className="py-24 bg-white text-gray-900">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 className="text-4xl font-serif font-bold text-center mb-8">Pricing</h2>
+                    <p className="text-center text-lg mb-12">Choose the plan that fits your career goals.</p>
+                    <div className="grid md:grid-cols-3 gap-8">
+                        <div className="border rounded-2xl p-6 text-center">
+                            <h3 className="text-2xl font-bold mb-4">Free</h3>
+                            <p className="mb-4">Basic resume builder</p>
+                            <p className="text-3xl font-bold mb-6">$0</p>
+                            <button className="bg-blue-600 text-white px-4 py-2 rounded">Get Started</button>
+                        </div>
+                        <div className="border rounded-2xl p-6 text-center bg-gray-50">
+                            <h3 className="text-2xl font-bold mb-4">Pro</h3>
+                            <p className="mb-4">AI suggestions & ATS checker</p>
+                            <p className="text-3xl font-bold mb-6">$9.99/mo</p>
+                            <button className="bg-blue-600 text-white px-4 py-2 rounded">Upgrade</button>
+                        </div>
+                        <div className="border rounded-2xl p-6 text-center">
+                            <h3 className="text-2xl font-bold mb-4">Team</h3>
+                            <p className="mb-4">Multiple resumes & analytics</p>
+                            <p className="text-3xl font-bold mb-6">$29.99/mo</p>
+                            <button className="bg-blue-600 text-white px-4 py-2 rounded">Contact Sales</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             {/* Templates Slider */}
             <section id="templates" className="py-32 bg-white text-gray-900 overflow-hidden relative border-t border-gray-100">
                 <div className="max-w-7xl mx-auto px-4 mb-20 flex flex-col md:flex-row justify-between items-end gap-6 text-center md:text-left">

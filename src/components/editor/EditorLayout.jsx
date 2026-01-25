@@ -3,6 +3,7 @@ import { Button } from '../ui/Button';
 import { useNavigate } from 'react-router-dom';
 import { printResume } from '../../lib/print';
 import { downloadResumeAsDocx } from '../../lib/docx';
+import { Logo } from '../Logo';
 
 export function EditorLayout(props) {
     const navigate = useNavigate();
@@ -12,11 +13,16 @@ export function EditorLayout(props) {
             {/* Top Navigation Bar */}
             <header className="no-print bg-white border-b border-gray-200 h-16 flex items-center justify-between px-4 sm:px-6 lg:px-8 z-10 shrink-0">
                 <div className="flex items-center gap-4">
-                    <button onClick={() => navigate('/')} className="text-gray-500 hover:text-gray-900 transition-colors">
-                        <Home size={20} />
-                    </button>
+                    <div className="scale-90 origin-left">
+                        <Logo />
+                    </div>
                     <div className="h-6 w-px bg-gray-200" />
-                    <h1 className="text-lg font-bold text-gray-900">Resume Editor</h1>
+                    <h1
+                        onClick={() => navigate('/')}
+                        className="text-lg font-bold text-gray-900 cursor-pointer hover:text-blue-600 transition-colors"
+                    >
+                        Resume Editor
+                    </h1>
                     <span className="text-xs text-gray-400 font-medium hidden sm:inline-block">/ Untitled Resume</span>
                 </div>
 
